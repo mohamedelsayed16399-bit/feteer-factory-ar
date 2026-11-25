@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>مصنع الفطير</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#2b1a0e;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#fff;touch-action:manipulation;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%;max-width:520px;margin:auto}
+#top{text-align:center;padding:10px 10px 4px;background:#1c1008}
+#cnt{font-size:38px;font-weight:800;color:#ffd166}
+#ps{font-size:14px;opacity:.85}
+#big{flex:0 0 auto;display:flex;justify-content:center;padding:8px;position:relative;height:170px}
+#fet{font-size:110px;line-height:1;border:0;background:none;transition:transform .06s;filter:drop-shadow(0 6px 10px #000a)}
+#fet:active{transform:scale(.9)}
+.pop{position:absolute;font-weight:800;color:#ffd166;font-size:22px;pointer-events:none;animation:up .8s forwards;text-shadow:0 2px 4px #000}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+#shop{flex:1;overflow-y:auto;padding:6px 10px 12px}
+.it{display:flex;align-items:center;gap:10px;background:#3d2714;border-radius:14px;padding:10px 12px;margin-bottom:8px;border:2px solid transparent}
+.it.can{border-color:#e8871e;background:#4a2f17}
+.it .e{font-size:30px}.it .n{flex:1;font-weight:700}.it .d{font-size:12px;opacity:.8;font-weight:400}
+.it .c{font-weight:800;color:#ffd166;min-width:72px;text-align:left}
+.it.lock{opacity:.4}
+#gold{display:none;position:absolute;right:16px;top:20px;font-size:54px;animation:fl 1s infinite alternate;background:none;border:0}
+@keyframes fl{to{transform:translateY(10px) rotate(8deg)}}
+#bar{display:flex;gap:8px;justify-content:center;padding:6px;background:#1c1008;font-size:13px}
+#bar button{font:inherit;border:0;border-radius:10px;padding:6px 12px;color:#fff;background:#ffffff22}
+</style></head><body>
+<div id="app">
+<div id="top"><div id="cnt">0</div><div id="ps">0 فطيرة في الثانية</div></div>
+<div id="big"><button id="gold">🌟</button><button id="fet">🥞</button></div>
+<div id="shop"></div>
+<div id="bar"><span id="inf"></span><button id="rst">إعادة من الأول</button><button id="snd">🔊</button></div>
+</div>
+<script>
+const SV='feteer_factory_v1';
+const UP=[
+{id:'c',e:'👆',n:'إيد أقوى',d:'+1 فطيرة في الضغطة',b:15,g:1.5,cl:1},
+{id:'a',e:'👩‍🍳',n:'ست البيت',d:'0.5 فطيرة/ث',b:50,g:1.18,ps:.5},
+{id:'o',e:'🔥',n:'فرن بلدي',d:'3 فطاير/ث',b:300,g:1.2,ps:3},
+{id:'k',e:'🛵',n:'ديلفري',d:'12 فطيرة/ث',b:1500,g:1.22,ps:12},
+{id:'f',e:'🏭',n:'مصنع',d:'60 فطيرة/ث',b:9000,g:1.25,ps:60},
+{id:'m',e:'🏙️',n:'سلسلة مطاعم',d:'400 فطيرة/ث',b:60000,g:1.27,ps:400},
+{id:'x',e:'🚀',n:'فطير للمريخ',d:'3000 فطيرة/ث',b:500000,g:1.3,ps:3000}];
+let S={n:0,tot:0,lv:{},last:Date.now(),snd:1,mult:1,mt:0,cl:0};try{Object.assign(S,JSON.parse(localStorage.getItem(SV)||'{}'))}catch(e){}
+function persist(){S.last=Date.now();try{localStorage.setItem(SV,JSON.stringify(S))}catch(e){}}
+let AC=null;function beep(f,d,t,v){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),a=AC.createGain();o.type=t||'sine';o.frequency.value=f;a.gain.value=v||.05;a.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(a);a.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+const fmt=n=>{n=Math.floor(n);if(n<1e4)return n.toLocaleString('en');const u=['','K','M','B','T'];let i=0,x=n;while(x>=1000&&i<4){x/=1000;i++}return x.toFixed(x<10?2:1)+u[i]};
+const lv=id=>S.lv[id]||0;const cost=u=>Math.ceil(u.b*Math.pow(u.g,lv(u.id)));
+function pps(){let p=0;for(const u of UP)if(u.ps)p+=u.ps*lv(u.id);return p*(S.mt>0?S.mult:1)*(1+S.pres*0.1||1)}
+function cpc(){return (1+lv('c'))*(S.mt>0?S.mult:1)}
+S.pres=S.pres||0;
+// offline earnings
+{const off=Math.min((Date.now()-S.last)/1000,8*3600);if(off>20&&pps()>0){const g=pps()*off*.5;S.n+=g;S.tot+=g;S.offMsg='🌙 وانت غايب اتعملت '+fmt(g)+' فطيرة (نص الإنتاج)'}}
+function render(){document.getElementById('cnt').textContent=fmt(S.n);document.getElementById('ps').textContent=fmt(pps())+' فطيرة في الثانية'+(S.mt>0?' · 🌟 x'+S.mult+' '+Math.ceil(S.mt)+'ث':'');
+ const el=document.getElementById('shop');if(!el.children.length)UP.forEach(u=>{const d=document.createElement('div');d.className='it';d.id='u'+u.id;d.innerHTML='<span class="e">'+u.e+'</span><span class="n">'+u.n+' <span class="lvl"></span><div class="d">'+u.d+'</div></span><span class="c"></span>';d.onclick=()=>buy(u);el.appendChild(d)});
+ for(const u of UP){const d=document.getElementById('u'+u.id);const c=cost(u);d.querySelector('.c').textContent='🥞 '+fmt(c);d.querySelector('.lvl').textContent='(مستوى '+lv(u.id)+')';d.classList.toggle('can',S.n>=c);d.classList.toggle('lock',S.tot<u.b*.4&&lv(u.id)===0)}
+ document.getElementById('inf').textContent='إجمالي '+fmt(S.tot)+(S.pres?' · ⭐'+S.pres:'')}
+function buy(u){const c=cost(u);if(S.n<c)return;S.n-=c;S.lv[u.id]=lv(u.id)+1;beep(500+lv(u.id)*8,.1,'triangle');render();persist()}
+function pop(t,x,y){const b=document.getElementById('big');const p=document.createElement('div');p.className='pop';p.textContent=t;p.style.left=x+'px';p.style.top=y+'px';b.appendChild(p);setTimeout(()=>p.remove(),800)}
+document.getElementById('fet').addEventListener('pointerdown',e=>{const g=cpc();S.n+=g;S.tot+=g;S.cl++;beep(300+Math.random()*80,.05,'square',.03);const r=document.getElementById('big').getBoundingClientRect();pop('+'+fmt(g),e.clientX-r.left-10,e.clientY-r.top-30);render()});
+const gd=document.getElementById('gold');gd.onclick=()=>{gd.style.display='none';const r=Math.random();if(r<.5){S.mult=7;S.mt=20;pop('🌟 x7 لمدة 20ث',60,40)}else{const g=Math.max(50,pps()*60);S.n+=g;S.tot+=g;pop('+'+fmt(g),60,40)}beep(900,.3,'triangle',.07);render()};
+function schedGold(){setTimeout(()=>{gd.style.display='block';gd.style.top=(10+Math.random()*60)+'px';gd.style.right=(10+Math.random()*60)+'%';setTimeout(()=>{gd.style.display='none'},9000);schedGold()},35000+Math.random()*45000)}schedGold();
+let last=performance.now();setInterval(()=>{const now=performance.now();const dt=Math.min(1,(now-last)/1000);last=now;const g=pps()*dt;S.n+=g;S.tot+=g;if(S.mt>0){S.mt-=dt;if(S.mt<=0){S.mult=1}}render()},200);
+setInterval(persist,5000);addEventListener('pagehide',persist);
+document.getElementById('rst').onclick=()=>{if(S.tot<1e6){if(!confirm('تبدأ من الأول؟'))return}else{if(!confirm('ابدأ من الأول وخد ⭐ جديدة (+10% إنتاج لكل ⭐)؟'))return;S.pres+=Math.floor(Math.log10(S.tot/1e5))||1}S.n=0;S.tot=0;S.lv={};S.mult=1;S.mt=0;persist();document.getElementById('shop').innerHTML='';render()};
+document.getElementById('snd').onclick=function(){S.snd=S.snd?0:1;persist();this.textContent=S.snd?'🔊':'🔇'};document.getElementById('snd').textContent=S.snd?'🔊':'🔇';
+if(S.offMsg)setTimeout(()=>pop(S.offMsg,10,60),500);
+render();persist();
+window.__t={S,buy,UP,pps,cpc,cost,lv,render};
+</script></body></html>
