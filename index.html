@@ -27,6 +27,8 @@ html,body{margin:0;height:100%;background:#2b1a0e;font-family:system-ui,"Segoe U
 @keyframes fl{to{transform:translateY(10px) rotate(8deg)}}
 #bar{display:flex;gap:8px;justify-content:center;padding:6px;background:#1c1008;font-size:13px}
 #bar button{font:inherit;border:0;border-radius:10px;padding:6px 12px;color:#fff;background:#ffffff22}
+</style><style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
 </style></head><body>
 <div id="app">
 <div id="top"><div id="cnt">0</div><div id="ps">0 فطيرة في الثانية</div></div>
