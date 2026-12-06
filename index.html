@@ -43,7 +43,9 @@ const UP=[
 {id:'k',e:'🛵',n:'ديلفري',d:'12 فطيرة/ث',b:1500,g:1.22,ps:12},
 {id:'f',e:'🏭',n:'مصنع',d:'60 فطيرة/ث',b:9000,g:1.25,ps:60},
 {id:'m',e:'🏙️',n:'سلسلة مطاعم',d:'400 فطيرة/ث',b:60000,g:1.27,ps:400},
-{id:'x',e:'🚀',n:'فطير للمريخ',d:'3000 فطيرة/ث',b:500000,g:1.3,ps:3000}];
+{id:'x',e:'🚀',n:'فطير للمريخ',d:'3000 فطيرة/ث',b:500000,g:1.3,ps:3000},
+{id:'h',e:'🍯',n:'فطير بالعسل',d:'15000 فطيرة/ث',b:3000000,g:1.32,ps:15000},
+{id:'g',e:'🌌',n:'فطير المجرة',d:'80000 فطيرة/ث',b:25000000,g:1.35,ps:80000}];
 let S={n:0,tot:0,lv:{},last:Date.now(),snd:1,mult:1,mt:0,cl:0};try{Object.assign(S,JSON.parse(localStorage.getItem(SV)||'{}'))}catch(e){}
 function persist(){S.last=Date.now();try{localStorage.setItem(SV,JSON.stringify(S))}catch(e){}}
 let AC=null;function beep(f,d,t,v){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),a=AC.createGain();o.type=t||'sine';o.frequency.value=f;a.gain.value=v||.05;a.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(a);a.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
