@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#111111"/><text x="256" y="256" font-family="Arial, Helvetica, sans-serif" font-size="280" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">م</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#3a2110"/>
+<circle cx="256" cy="256" r="215" fill="#4a2a12"/>
+<path d="M150 452 L176 392 L202 452 Z M230 452 L256 392 L282 452 Z M310 452 L336 392 L362 452 Z" fill="#ff8a1e"/>
+<ellipse cx="256" cy="392" rx="190" ry="52" fill="#26262b"/>
+<ellipse cx="256" cy="382" rx="190" ry="52" fill="#46464e"/>
+<g fill="#e8a54b" stroke="#a8641e" stroke-width="5">
+<ellipse cx="256" cy="356" rx="152" ry="40"/>
+<ellipse cx="256" cy="312" rx="145" ry="40"/>
+<ellipse cx="256" cy="268" rx="138" ry="40"/>
+<ellipse cx="256" cy="224" rx="131" ry="40"/>
+</g>
+<ellipse cx="256" cy="224" rx="88" ry="26" fill="none" stroke="#a8641e" stroke-width="5"/>
+<ellipse cx="256" cy="224" rx="48" ry="14" fill="none" stroke="#a8641e" stroke-width="4"/>
+<rect x="262" y="168" width="72" height="50" rx="10" fill="#ffd94d"/>
+<polygon points="262,168 334,168 318,148 278,148" fill="#fff3b0"/>
+<path d="M176 150 q-16-26 0-48 q16-22 0-44 M256 142 q-16-26 0-48 q16-22 0-44 M336 150 q-16-26 0-48 q16-22 0-44" fill="none" stroke="#fffaf0" stroke-opacity=".75" stroke-width="13" stroke-linecap="round"/>
+</svg>
